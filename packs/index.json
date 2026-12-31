@@ -1,0 +1,237 @@
+{
+ "format": "garden-course-index",
+ "version": 1,
+ "packs": [
+  {
+   "pack_id": "chinese-g1",
+   "subject": "chinese",
+   "grade": 1,
+   "title": "小学语文一年级审定题包",
+   "edition": "统编版（部编版）",
+   "question_count": 95,
+   "version": "1.0.0",
+   "file": "packs/chinese-g1.gardenpack",
+   "size_bytes": 110087
+  },
+  {
+   "pack_id": "chinese-g2",
+   "subject": "chinese",
+   "grade": 2,
+   "title": "小学语文二年级审定题包",
+   "edition": "统编版（部编版）",
+   "question_count": 96,
+   "version": "1.0.0",
+   "file": "packs/chinese-g2.gardenpack",
+   "size_bytes": 106006
+  },
+  {
+   "pack_id": "chinese-g3",
+   "subject": "chinese",
+   "grade": 3,
+   "title": "小学语文三年级审定题包",
+   "edition": "统编版（部编版）",
+   "question_count": 96,
+   "version": "1.0.0",
+   "file": "packs/chinese-g3.gardenpack",
+   "size_bytes": 113316
+  },
+  {
+   "pack_id": "chinese-g4",
+   "subject": "chinese",
+   "grade": 4,
+   "title": "小学语文四年级审定题包",
+   "edition": "统编版（部编版）",
+   "question_count": 96,
+   "version": "1.0.0",
+   "file": "packs/chinese-g4.gardenpack",
+   "size_bytes": 113093
+  },
+  {
+   "pack_id": "chinese-g5",
+   "subject": "chinese",
+   "grade": 5,
+   "title": "小学语文五年级审定题包",
+   "edition": "统编版（部编版）",
+   "question_count": 97,
+   "version": "1.0.0",
+   "file": "packs/chinese-g5.gardenpack",
+   "size_bytes": 108188
+  },
+  {
+   "pack_id": "chinese-g6",
+   "subject": "chinese",
+   "grade": 6,
+   "title": "小学语文六年级审定题包",
+   "edition": "统编版（部编版）",
+   "question_count": 96,
+   "version": "1.0.0",
+   "file": "packs/chinese-g6.gardenpack",
+   "size_bytes": 108369
+  },
+  {
+   "pack_id": "english-voice-aria",
+   "subject": "english",
+   "grade": "all",
+   "title": "英语语音包 · 美式女声",
+   "edition": "en-US-AriaNeural 预生成",
+   "question_count": 0,
+   "version": "1.0.0",
+   "file": "packs/english-voice-aria.gardenpack",
+   "size_bytes": 6859629
+  },
+  {
+   "pack_id": "english-voice-words",
+   "subject": "english",
+   "grade": "all",
+   "title": "英语语音包 · 单词短语",
+   "edition": "en-US-AriaNeural 预生成",
+   "question_count": 0,
+   "version": "1.0.0",
+   "file": "packs/english-voice-words.gardenpack",
+   "size_bytes": 2395467
+  },
+  {
+   "pack_id": "math-g1",
+   "subject": "math",
+   "grade": 1,
+   "title": "小学数学一年级生成器配置包",
+   "edition": "人教版（2022课标对齐）",
+   "question_count": 150,
+   "version": "1.0.0",
+   "file": "packs/math-g1.gardenpack",
+   "size_bytes": 103169
+  },
+  {
+   "pack_id": "math-g2",
+   "subject": "math",
+   "grade": 2,
+   "title": "小学数学二年级生成器配置包",
+   "edition": "人教版（2022课标对齐）",
+   "question_count": 150,
+   "version": "1.0.0",
+   "file": "packs/math-g2.gardenpack",
+   "size_bytes": 109625
+  },
+  {
+   "pack_id": "math-g3",
+   "subject": "math",
+   "grade": 3,
+   "title": "小学数学三年级生成器配置包",
+   "edition": "人教版（2022课标对齐）",
+   "question_count": 150,
+   "version": "1.0.0",
+   "file": "packs/math-g3.gardenpack",
+   "size_bytes": 118850
+  },
+  {
+   "pack_id": "math-g4",
+   "subject": "math",
+   "grade": 4,
+   "title": "小学数学四年级生成器配置包",
+   "edition": "人教版（2022课标对齐）",
+   "question_count": 150,
+   "version": "1.0.0",
+   "file": "packs/math-g4.gardenpack",
+   "size_bytes": 118555
+  },
+  {
+   "pack_id": "math-g5",
+   "subject": "math",
+   "grade": 5,
+   "title": "小学数学五年级生成器配置包",
+   "edition": "人教版（2022课标对齐）",
+   "question_count": 150,
+   "version": "1.0.0",
+   "file": "packs/math-g5.gardenpack",
+   "size_bytes": 111310
+  },
+  {
+   "pack_id": "math-g6",
+   "subject": "math",
+   "grade": 6,
+   "title": "小学数学六年级生成器配置包",
+   "edition": "人教版（2022课标对齐）",
+   "question_count": 150,
+   "version": "1.0.0",
+   "file": "packs/math-g6.gardenpack",
+   "size_bytes": 115811
+  },
+  {
+   "pack_id": "pinyin",
+   "subject": "chinese",
+   "grade": "all",
+   "title": "小学汉语拼音生成器配置包（1–6年级通用）",
+   "edition": "统编版汉语拼音方案",
+   "question_count": 150,
+   "version": "1.0.0",
+   "file": "packs/pinyin.gardenpack",
+   "size_bytes": 145662
+  },
+  {
+   "pack_id": "science-g1",
+   "subject": "science",
+   "grade": 1,
+   "title": "小学科学一年级审定题包",
+   "edition": "教科版（通用核心）",
+   "question_count": 21,
+   "version": "1.0.0",
+   "file": "packs/science-g1.gardenpack",
+   "size_bytes": 32874
+  },
+  {
+   "pack_id": "science-g2",
+   "subject": "science",
+   "grade": 2,
+   "title": "小学科学二年级审定题包",
+   "edition": "教科版（通用核心）",
+   "question_count": 19,
+   "version": "1.0.0",
+   "file": "packs/science-g2.gardenpack",
+   "size_bytes": 27047
+  },
+  {
+   "pack_id": "science-g3",
+   "subject": "science",
+   "grade": 3,
+   "title": "小学科学三年级审定题包",
+   "edition": "教科版（通用核心）",
+   "question_count": 20,
+   "version": "1.0.0",
+   "file": "packs/science-g3.gardenpack",
+   "size_bytes": 35086
+  },
+  {
+   "pack_id": "science-g4",
+   "subject": "science",
+   "grade": 4,
+   "title": "小学科学四年级审定题包",
+   "edition": "教科版（通用核心）",
+   "question_count": 19,
+   "version": "1.0.0",
+   "file": "packs/science-g4.gardenpack",
+   "size_bytes": 33023
+  },
+  {
+   "pack_id": "science-g5",
+   "subject": "science",
+   "grade": 5,
+   "title": "小学科学五年级审定题包",
+   "edition": "教科版（通用核心）",
+   "question_count": 20,
+   "version": "1.0.0",
+   "file": "packs/science-g5.gardenpack",
+   "size_bytes": 34450
+  },
+  {
+   "pack_id": "science-g6",
+   "subject": "science",
+   "grade": 6,
+   "title": "小学科学六年级审定题包",
+   "edition": "教科版（通用核心）",
+   "question_count": 20,
+   "version": "1.0.0",
+   "file": "packs/science-g6.gardenpack",
+   "size_bytes": 34957
+  }
+ ]
+}

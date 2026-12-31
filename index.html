@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>花园保卫战 v1231-0725</title>
+<title>花园保卫战 v1231-0755</title>
 <style>
   :root{
     --sky-top:#d4f0ff;--sky-bot:#edf9e7;
@@ -48,11 +48,12 @@
   .pill-sun{background:#fff8e0;border-color:#f4d375;color:#8c5400}
   .pack-wrap{position:relative;display:inline-flex;min-width:0}
   .pill-pack{max-width:220px;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:12px;color:var(--ink);cursor:pointer;border:1.5px solid var(--line);background:#f2f8ef}
-  .pack-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:60;background:#fff;border:2px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(27,56,38,.18);padding:6px;min-width:260px;max-height:60vh;overflow:auto}
-  .pack-menu button{display:flex;width:100%;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:700;text-align:left}
+  .pack-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:60;background:#fff;border:2px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(27,56,38,.18);padding:0;width:min(460px,calc(100vw - 16px));min-width:260px;max-height:min(62dvh,480px);display:flex;flex-direction:column;overflow:hidden}
+  .pack-menu button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:6px;padding:7px 9px;border-radius:9px;font-size:12.5px;font-weight:700;text-align:left;min-width:0}
   .pack-menu button:hover{background:#eef8f1}
+  .pack-menu button:disabled{opacity:.9;cursor:wait}
   .pack-menu button.sel{background:#e8f8ec;color:#145b25}
-  .pack-menu .cnt{color:var(--muted);font-weight:600;white-space:nowrap}
+  .pack-menu .cnt{color:var(--muted);font-weight:600;white-space:nowrap;flex-shrink:0;font-size:11.5px}
   .wave-wrap{display:flex;align-items:center;gap:6px;min-width:120px}
   .wave-bar{width:84px;height:10px;border-radius:999px;background:#e1ecdc;overflow:hidden;border:1px solid #c9dec1}
   .wave-fill{height:100%;width:0%;background:linear-gradient(90deg,#52c260,#ffb703);transition:width .25s}
@@ -541,7 +542,14 @@
       font-size:11.5px;justify-content:space-between;text-align:left;
       overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
     }
-    .pack-menu{left:0;right:auto;min-width:min(260px,88vw);max-width:92vw;max-height:55dvh}
+    .pack-menu{left:0;right:auto;min-width:0;width:min(360px,calc(100vw - 16px));max-width:calc(100vw - 16px);max-height:min(58dvh,calc(100dvh - 110px))}
+    .pack-menu .pm-cats{flex:0 0 70px;padding:4px 3px}
+    .pack-menu .pm-cat{padding:7px 5px;font-size:11.5px;gap:2px}
+    .pack-menu .pm-cat-cnt{font-size:9.5px;padding:0 4px}
+    .pack-menu .pm-list{padding:5px}
+    .pack-menu .pm-item{padding:6px 7px}
+    .pack-menu .pm-title{font-size:12px}
+    .pack-menu .pm-meta{font-size:10.5px}
     .hud .icon-btn{order:6;flex:0 0 auto;min-width:30px;min-height:30px;padding:0;font-size:14px;border-radius:8px;margin-top:4px}
     .btn-lbl{display:none}
 
@@ -692,7 +700,10 @@
     .brand-dot{width:22px;height:22px;border-radius:6px;font-size:13px}
     .pack-wrap{flex:0 1 auto;min-width:72px;max-width:170px}
     .pill-pack{width:100%;max-width:none;min-height:24px;padding:2px 7px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .pack-menu{max-height:70dvh;right:0;left:auto}
+    .pack-menu{max-height:min(76dvh,calc(100dvh - 52px));right:0;left:auto;width:min(460px,calc(100vw - 16px));max-width:calc(100vw - 16px)}
+    .pack-menu .pm-cats{flex:0 0 76px;padding:3px}
+    .pack-menu .pm-cat{padding:5px 6px;font-size:11.5px}
+    .pack-menu .pm-list{padding:4px 5px}
     .pill-sun{min-height:24px;padding:2px 7px;font-size:11.5px;gap:3px;flex:0 0 auto}
     .wave-wrap{min-width:0;min-height:24px;padding:2px 7px;font-size:11px;gap:4px;flex:0 0 auto}
     .wave-bar{width:42px;height:7px}
@@ -878,11 +889,122 @@
     .vs-rps-btn{min-width:84px;min-height:64px}
   }
 
-  /* Online Courses Catalog */
-  .pack-menu .pack-voice-note{
-    margin-top:4px;padding:7px 10px;border-top:1px dashed var(--line);
-    font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.4;
+  /* Online Courses Catalog & Two-Column Pack Menu */
+  .pack-menu .pm-split{
+    display:flex;flex:1 1 auto;min-height:0;min-width:0;overflow:hidden;
   }
+  .pack-menu .pm-cats{
+    flex:0 0 88px;display:flex;flex-direction:column;gap:2px;
+    padding:5px 4px;background:#f4f9f2;border-right:1px solid var(--line);
+    overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  }
+  .pack-menu .pm-cat{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:3px;
+    padding:8px 7px;border-radius:8px;font-size:12px;font-weight:700;color:var(--muted);
+    white-space:nowrap;flex-shrink:0;border:1px solid transparent;transition:background .12s,color .12s;
+  }
+  .pack-menu .pm-cat:hover{background:#e7f3e5;color:var(--ink)}
+  .pack-menu .pm-cat.active{background:#fff;color:#145b25;border-color:#b2dfc0;box-shadow:0 1px 3px rgba(27,56,38,.08)}
+  .pack-menu .pm-cat-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pack-menu .pm-cat-cnt{
+    font-size:10px;font-weight:700;color:var(--muted);background:#e3efe0;
+    padding:0 5px;border-radius:999px;line-height:1.45;flex-shrink:0;
+  }
+  .pack-menu .pm-cat.active .pm-cat-cnt{background:#e0f5e6;color:#145b25}
+  .pack-menu .pm-list{
+    flex:1 1 auto;min-width:0;min-height:0;padding:6px;
+    overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .pack-menu .pm-pane-head{
+    display:flex;align-items:center;justify-content:space-between;gap:6px;
+    padding:2px 6px 5px;margin-bottom:2px;border-bottom:1px solid var(--line);
+    font-size:11.5px;font-weight:800;color:var(--ink);flex-shrink:0;
+  }
+  .pack-menu .pm-sub{font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .pack-menu .pm-row{margin:1px 0;min-width:0;flex-shrink:0}
+  .pack-menu .pm-item{
+    padding:7px 8px;border-radius:9px;align-items:flex-start;
+    flex-direction:column;gap:0;border:1px solid transparent;width:100%;
+  }
+  .pack-menu .pm-item.sel{background:#e8f8ec;color:#145b25;border-color:#b2dfc0}
+  .pack-menu .pm-item.loading{background:#eef6fb;color:#1a5575;border-color:#c6dfee}
+  .pack-menu .pm-item.done{background:#edf9f0;color:#145b25;border-color:#b2dfc0}
+  .pack-menu .pm-item.error{background:#fff8f6;border-color:#ecc0b7}
+  .pack-menu .pm-item-top{display:flex;width:100%;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+  .pack-menu .pm-main{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}
+  .pack-menu .pm-title{
+    font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.3;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .pack-menu .pm-item.sel .pm-title,.pack-menu .pm-item.done .pm-title{color:#145b25}
+  .pack-menu .pm-meta{
+    font-size:11px;font-weight:600;color:var(--muted);line-height:1.25;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .pack-menu .pm-stat{
+    flex:0 0 auto;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:999px;
+    white-space:nowrap;border:1px solid transparent;
+  }
+  .pack-menu .pm-stat.tap{background:#eef8f1;color:#1f6a40;border-color:#c6e4cd}
+  .pack-menu .pm-stat.ok{background:#e8f8ec;color:#145b25;border-color:#b2dfc0}
+  .pack-menu .pm-stat.loading{background:#e5f2fa;color:#1a5575;border-color:#c0dceb}
+  .pack-menu .pm-stat.warn{background:#fef6e4;color:#8a4f00;border-color:#edd098}
+  .pack-menu .pm-stat.err{background:#fff2ef;color:#a02e1f;border-color:#ecc0b7}
+  .pack-menu .pm-err{
+    margin:2px 4px 3px;padding:4px 7px;border-radius:7px;font-size:10.5px;line-height:1.35;
+    color:#8f2b1c;background:#fff2ef;border:1px solid #ecc0b7;word-break:break-word;
+  }
+  .pack-menu .pm-notice{
+    margin:3px 2px 4px;padding:6px 8px;border-radius:9px;font-size:11px;line-height:1.4;
+    background:#fef6e4;border:1px solid #edd098;color:#7a4500;
+    display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;flex-shrink:0;
+  }
+  .pack-menu .pm-notice.loading{background:#eef6fb;border-color:#c0dceb;color:#1a5575}
+  .pack-menu .pm-notice.hint{background:#f5faf4;border-color:var(--line);color:var(--muted)}
+  .pack-menu .pm-retry-idx{
+    width:auto;display:inline-flex;padding:2px 8px;border-radius:7px;font-size:11px;font-weight:700;
+    background:#fff;border:1px solid #d9b46e;color:#7a4500;flex-shrink:0;
+  }
+  .pack-menu .pm-retry-idx:hover{background:#fff8ea}
+  .pack-menu .pack-voice-note{
+    margin-top:4px;padding:6px 7px 3px;border-top:1px dashed var(--line);
+    font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.35;flex-shrink:0;
+  }
+  .pm-prog{width:100%;margin-top:5px;display:flex;flex-direction:column;gap:2px}
+  .pm-prog-track{
+    position:relative;width:100%;height:6px;border-radius:999px;
+    background:#e2eee4;overflow:hidden;border:1px solid #d0e1d4;
+  }
+  .pm-prog-fill{
+    height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,#3fa9f5,#2589bd);
+    transition:width .12s linear;
+  }
+  .pm-prog.phase-verifying .pm-prog-fill{background:linear-gradient(90deg,#f5b942,#e08b00)}
+  .pm-prog.phase-storing .pm-prog-fill{background:linear-gradient(90deg,#52c260,#2e8b57)}
+  .pm-prog.phase-done .pm-prog-fill{background:linear-gradient(90deg,#34b856,#1f8537);width:100%!important}
+  .pm-prog.phase-error .pm-prog-fill{background:#de6856}
+  .pm-prog.phase-error .pm-prog-track{background:#fceae7;border-color:#ecc0b7}
+  .pm-prog.indeterminate .pm-prog-fill{
+    position:absolute;top:0;left:-40%;width:40%!important;
+    animation:pm-indet 1.15s ease-in-out infinite;
+  }
+  @keyframes pm-indet{
+    0%{left:-40%;width:38%}
+    50%{left:32%;width:44%}
+    100%{left:100%;width:38%}
+  }
+  .pm-prog-row{
+    display:flex;align-items:center;justify-content:space-between;gap:6px;
+    font-size:10.5px;font-weight:700;color:#1a5575;line-height:1.2;min-width:0;
+  }
+  .pm-prog-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .pm-prog-size{color:var(--muted);font-weight:600;white-space:nowrap;flex-shrink:0}
+  .pm-prog.phase-verifying .pm-prog-row{color:#8a4f00}
+  .pm-prog.phase-storing .pm-prog-row{color:#1f6a40}
+  .pm-prog.phase-done .pm-prog-row{color:#145b25}
+  .pm-prog.phase-error .pm-prog-row{color:#a02e1f}
   .btn-sm{min-height:32px;padding:4px 11px;font-size:12.5px;border-radius:9px}
   .btn-primary:disabled,.btn-sec:disabled,.btn-sm:disabled{opacity:.6;cursor:not-allowed;filter:none;transform:none}
   .oc-notice{
@@ -3486,6 +3608,8 @@ const Game = {
 /* ==================== 9. NAVIGATION, SETTINGS, REPORT & ARCHIVE I/O ==================== */
 function switchView(name) {
   App.currentView = name;
+  const pm = $('#pack-menu');
+  if (pm) pm.classList.add('hidden');
   $('#view-game').classList.toggle('hidden', name !== 'game');
   $('#view-settings').classList.toggle('hidden', name !== 'settings');
   $('#view-packs').classList.toggle('hidden', name !== 'packs');
@@ -3651,29 +3775,379 @@ function rebuildVoiceClips() {
   window.__VOICE_CLIPS__ = merged;
   return Object.keys(merged).length;
 }
+const packMenuState = { activeCat: null, _renderedCat: null };
+const PACK_MENU_CATS = ['all', 'chinese', 'math', 'science', 'pinyin', 'english', 'voice'];
+const PACK_MENU_CAT_LABELS = {
+  all: '全部',
+  chinese: '语文',
+  math: '数学',
+  science: '科学',
+  pinyin: '拼音',
+  english: '英语',
+  voice: '语音'
+};
+function yieldUI() { return new Promise(r => setTimeout(r, 0)); }
+function delayMs(ms) { return new Promise(r => setTimeout(r, ms)); }
+function defaultPackMenuCat() {
+  if (!App.activePackId || App.activePackId === 'all') return 'all';
+  const cur = App.allPacks().find(p => p.pack_id === App.activePackId && p.enabled && (p.questions || []).length > 0);
+  if (!cur) return 'all';
+  const cat = OnlineCourses.packCatKey(cur);
+  return PACK_MENU_CATS.includes(cat) ? cat : 'all';
+}
+function formatProgressSize(prog) {
+  if (!prog) return '';
+  if (prog.total > 0) return `${fmtBytes(prog.loaded || 0)} / ${fmtBytes(prog.total)}`;
+  if (prog.loaded > 0) return fmtBytes(prog.loaded);
+  return '';
+}
+function formatProgressBadge(prog) {
+  if (!prog) return '加载中…';
+  if (prog.phase === 'downloading') return prog.indeterminate ? '下载中' : `${prog.pct ?? 0}%`;
+  if (prog.phase === 'verifying') return '校验中';
+  if (prog.phase === 'storing') return '入库中';
+  if (prog.phase === 'done') return '✓ 完成';
+  if (prog.phase === 'error') return '重试';
+  return '加载中…';
+}
+function renderProgressHtml(prog) {
+  if (!prog) return '';
+  const cls = `pm-prog phase-${esc(prog.phase)}${prog.indeterminate ? ' indeterminate' : ''}`;
+  const pct = prog.phase === 'done' || prog.phase === 'verifying' || prog.phase === 'storing'
+    ? 100
+    : (prog.pct !== null && prog.pct !== undefined ? Math.max(0, Math.min(100, prog.pct)) : 0);
+  const sizeText = formatProgressSize(prog);
+  const label = prog.phase === 'error' ? '加载失败' : (prog.text || '');
+  return `<div class="${cls}" data-prog-phase="${esc(prog.phase)}">` +
+    `<div class="pm-prog-track"><div class="pm-prog-fill" style="width:${prog.indeterminate ? 40 : pct}%"></div></div>` +
+    `<div class="pm-prog-row"><span class="pm-prog-text">${esc(label)}</span>${sizeText ? `<span class="pm-prog-size">${esc(sizeText)}</span>` : ''}</div>` +
+    `</div>`;
+}
+function updatePackProgressDOM(packId, prog) {
+  if (!packId || !prog) return;
+  const pct = prog.phase === 'done' || prog.phase === 'verifying' || prog.phase === 'storing'
+    ? 100
+    : (prog.pct !== null && prog.pct !== undefined ? Math.max(0, Math.min(100, prog.pct)) : 0);
+  const sizeText = formatProgressSize(prog);
+  const label = prog.phase === 'error' ? '加载失败' : (prog.text || '');
+  const badgeText = formatProgressBadge(prog);
+  const applyInside = (root) => {
+    if (!root) return;
+    let progEl = root.querySelector('.pm-prog');
+    if (progEl) {
+      progEl.className = `pm-prog phase-${prog.phase}${prog.indeterminate ? ' indeterminate' : ''}`;
+      if (progEl.dataset) progEl.dataset.progPhase = prog.phase;
+      const fill = progEl.querySelector('.pm-prog-fill');
+      if (fill && fill.style) fill.style.width = `${prog.indeterminate ? 40 : pct}%`;
+      const txt = progEl.querySelector('.pm-prog-text');
+      if (txt) txt.textContent = label;
+      const sz = progEl.querySelector('.pm-prog-size');
+      if (sz) sz.textContent = sizeText;
+      else if (sizeText) {
+        const row = progEl.querySelector('.pm-prog-row');
+        if (row && typeof document !== 'undefined' && document.createElement) {
+          const sp = document.createElement('span');
+          sp.className = 'pm-prog-size';
+          sp.textContent = sizeText;
+          row.appendChild(sp);
+        }
+      }
+    }
+    const stat = root.querySelector('.pm-stat');
+    if (stat) stat.textContent = badgeText;
+  };
+  const pm = $('#pack-menu');
+  if (pm && !pm.classList.contains('hidden')) {
+    pm.querySelectorAll('[data-pm-row]').forEach(el => {
+      if (el.dataset.pmRow === packId) applyInside(el);
+    });
+  }
+  const ocBody = $('#online-courses-body');
+  if (ocBody) {
+    ocBody.querySelectorAll('[data-oc-card]').forEach(el => {
+      if (el.dataset.ocCard === packId) applyInside(el);
+    });
+  }
+}
+function positionPackMenu() {
+  const packBtn = $('#hud-pack-name'), packMenu = $('#pack-menu');
+  if (!packBtn || !packMenu || packMenu.classList.contains('hidden')) return;
+  if (typeof packBtn.getBoundingClientRect !== 'function' || typeof window === 'undefined') return;
+  const vw = window.innerWidth || 0;
+  const vh = window.innerHeight || 0;
+  if (vw <= 0 || vh <= 0) return;
+  const r = packBtn.getBoundingClientRect();
+  if (!r || (!r.width && !r.height)) return;
+  packMenu.style.left = '';
+  packMenu.style.right = '';
+  packMenu.style.width = '';
+  packMenu.style.maxHeight = '';
+  const pad = 8;
+  const isPortraitNarrow = vw <= 600;
+  const isLandscapeShort = vw > vh && vh <= 500;
+  const availH = Math.max(150, Math.floor(vh - r.bottom - 10));
+  const targetH = isLandscapeShort
+    ? Math.min(availH, Math.floor(vh * 0.78), 360)
+    : Math.min(availH, isPortraitNarrow ? Math.floor(vh * 0.62) : 480);
+  packMenu.style.maxHeight = `${targetH}px`;
+  const wantW = Math.min(isPortraitNarrow ? 360 : 460, vw - pad * 2);
+  packMenu.style.width = `${Math.max(240, wantW)}px`;
+  const mr = packMenu.getBoundingClientRect();
+  if (mr && mr.left < pad) {
+    packMenu.style.right = 'auto';
+    packMenu.style.left = `${Math.round(pad - r.left)}px`;
+  } else if (mr && mr.right > vw - pad) {
+    packMenu.style.left = 'auto';
+    packMenu.style.right = `${Math.round(r.right - (vw - pad))}px`;
+  }
+}
+function collectPackMenuBuckets() {
+  const buckets = {};
+  PACK_MENU_CATS.forEach(c => { buckets[c] = []; });
+  const allPacks = App.allPacks();
+  const enabledQ = allPacks.filter(p => p.enabled && Array.isArray(p.questions) && p.questions.length > 0);
+  buckets.all = enabledQ;
+
+  const seenByCat = {};
+  PACK_MENU_CATS.forEach(c => { seenByCat[c] = new Set(); });
+
+  // Builtin & imported packs first (English always includes builtin skeleton demo pack)
+  allPacks.forEach(p => {
+    const cat = OnlineCourses.packCatKey(p);
+    if (!buckets[cat] || cat === 'all') return;
+    seenByCat[cat].add(p.pack_id);
+    buckets[cat].push({ source: 'local', entry: null, pack: p, pack_id: p.pack_id, grade: p.grade });
+  });
+
+  // Merge online catalog entries
+  const catalog = Array.isArray(OnlineCourses.catalog) ? OnlineCourses.catalog : [];
+  catalog.forEach(entry => {
+    const imp = OnlineCourses.findImported(entry.pack_id);
+    const cat = OnlineCourses.packCatKey(entry, imp);
+    if (!buckets[cat] || cat === 'all') return;
+    if (seenByCat[cat].has(entry.pack_id)) {
+      const existing = buckets[cat].find(x => x.pack_id === entry.pack_id);
+      if (existing) existing.entry = entry;
+    } else {
+      seenByCat[cat].add(entry.pack_id);
+      buckets[cat].push({ source: 'online', entry, pack: imp, pack_id: entry.pack_id, grade: entry.grade });
+    }
+  });
+
+  ['chinese', 'math', 'science', 'pinyin', 'english', 'voice'].forEach(cat => {
+    buckets[cat].sort((a, b) => {
+      if (cat === 'english') {
+        const ab = a.pack && a.pack.builtin ? 0 : 1;
+        const bb = b.pack && b.pack.builtin ? 0 : 1;
+        if (ab !== bb) return ab - bb;
+      }
+      if (cat === 'voice') {
+        const asz = Number(a.entry?.size_bytes ?? a.pack?.size_bytes ?? 0);
+        const bsz = Number(b.entry?.size_bytes ?? b.pack?.size_bytes ?? 0);
+        if (asz && bsz && asz !== bsz) return asz - bsz;
+      }
+      const ga = a.grade === 'all' ? 999 : (Number.isFinite(Number(a.grade)) ? Number(a.grade) : 500);
+      const gb = b.grade === 'all' ? 999 : (Number.isFinite(Number(b.grade)) ? Number(b.grade) : 500);
+      if (ga !== gb) return ga - gb;
+      return String(a.pack_id).localeCompare(String(b.pack_id));
+    });
+  });
+  return buckets;
+}
 function renderPackMenu() {
   const packMenu = $('#pack-menu');
   if (!packMenu) return;
-  const packs = App.allPacks().filter(p => p.enabled && (p.questions || []).length > 0);
-  const total = packs.reduce((n, p) => n + p.questions.length, 0);
-  const voicePacks = App.allPacks().filter(p => p.enabled !== false && countVoiceClips(p) > 0);
-  let html = `<button data-pack="all" class="${App.activePackId === 'all' ? 'sel' : ''}"><span>全部题包（混合出题）</span><span class="cnt">${total}题</span></button>` +
-    packs.map(p => `<button data-pack="${esc(p.pack_id)}" class="${App.activePackId === p.pack_id ? 'sel' : ''}"><span>${esc(p.title)}</span><span class="cnt">${p.questions.length}题</span></button>`).join('');
-  if (voicePacks.length) {
-    const clipTotal = Object.keys(window.__VOICE_CLIPS__ || {}).length;
-    const names = voicePacks.map(p => p.title).join('、');
-    html += `<div class="pack-voice-note">🎙 已加载语音包：${esc(names)}（共 ${clipTotal} 条发音，自动生效）</div>`;
+  if (!packMenuState.activeCat || !PACK_MENU_CATS.includes(packMenuState.activeCat)) {
+    packMenuState.activeCat = defaultPackMenuCat();
   }
-  packMenu.innerHTML = html;
-  packMenu.querySelectorAll('button').forEach(b => b.onclick = () => {
-    App.activePackId = b.dataset.pack;
-    App.saveMeta();
-    packMenu.classList.add('hidden');
-    syncPackUI();
-    if (App.currentView === 'packs') renderPacksView();
-    if (Game.running || QCtrl.current) QCtrl.resetSession();
-    showToast(App.activePackId === 'all' ? '已切换为全部题包（混合出题）' : `已切换题库包：${App.packLabel().replace(/\s*▾$/, '')}`);
+  const activeCat = packMenuState.activeCat;
+  const prevList = packMenu.querySelector('.pm-list');
+  const prevScroll = (prevList && packMenuState._renderedCat === activeCat) ? (prevList.scrollTop || 0) : 0;
+  packMenuState._renderedCat = activeCat;
+
+  const buckets = collectPackMenuBuckets();
+  const enabledPacks = buckets.all;
+  const totalQ = enabledPacks.reduce((n, p) => n + p.questions.length, 0);
+  const voicePacksLoaded = App.allPacks().filter(p => p.enabled !== false && countVoiceClips(p) > 0);
+  const ocStatus = OnlineCourses.status;
+
+  // Left column: discipline tabs
+  const leftHtml = PACK_MENU_CATS.map(cat => {
+    const cnt = cat === 'all' ? enabledPacks.length : buckets[cat].length;
+    const isActive = cat === activeCat;
+    return `<button type="button" class="pm-cat${isActive ? ' active' : ''}" data-pm-cat="${cat}" aria-pressed="${isActive ? 'true' : 'false'}">` +
+      `<span class="pm-cat-lbl">${esc(PACK_MENU_CAT_LABELS[cat])}</span>` +
+      `${cnt > 0 ? `<span class="pm-cat-cnt">${cnt}</span>` : ''}` +
+      `</button>`;
+  }).join('');
+
+  // Right column: items for active discipline
+  let rightHtml = '';
+  const buildNotice = () => {
+    if (ocStatus === 'offline') return `<div class="pm-notice"><span>离线模式（file://），联网版可自动加载在线课程</span></div>`;
+    if (ocStatus === 'error') return `<div class="pm-notice"><span>在线课程暂不可用（${esc(OnlineCourses.errorMsg || '清单读取失败')}），不影响游戏</span><button type="button" class="pm-retry-idx" data-act="pm-retry-index">重试</button></div>`;
+    if (ocStatus === 'loading' || ocStatus === 'idle') return `<div class="pm-notice loading"><span>正在读取在线课程清单…</span></div>`;
+    return '';
+  };
+
+  if (activeCat === 'all') {
+    rightHtml += `<div class="pm-pane-head"><span>全部题包</span><span class="pm-sub">${enabledPacks.length}包 · ${totalQ}题</span></div>`;
+    const allSel = App.activePackId === 'all';
+    rightHtml += `<div class="pm-row"><button type="button" class="pm-item${allSel ? ' sel' : ''}" data-pack="all">` +
+      `<span class="pm-item-top"><span class="pm-main"><span class="pm-title">全部题包（混合出题）</span><span class="pm-meta">合并所有已启用题包 · ${totalQ}题</span></span>` +
+      `<span class="pm-stat ${allSel ? 'ok' : 'tap'}">${allSel ? '✓ 当前' : `${totalQ}题`}</span></span></button></div>`;
+    enabledPacks.forEach(p => {
+      const isCur = App.activePackId === p.pack_id;
+      const subjLbl = PACK_MENU_CAT_LABELS[OnlineCourses.packCatKey(p)] || '题包';
+      const meta = `${subjLbl}${p.builtin ? ' · 内置' : ''} · ${p.questions.length}题`;
+      rightHtml += `<div class="pm-row"><button type="button" class="pm-item${isCur ? ' sel' : ''}" data-pack="${esc(p.pack_id)}">` +
+        `<span class="pm-item-top"><span class="pm-main"><span class="pm-title">${esc(p.title)}</span><span class="pm-meta">${esc(meta)}</span></span>` +
+        `<span class="pm-stat ${isCur ? 'ok' : 'ok'}">${isCur ? '✓ 当前' : '✓'}</span></span></button></div>`;
+    });
+    const notice = buildNotice();
+    if (notice) rightHtml += notice;
+    else if (ocStatus === 'ready') {
+      const ocTotal = (OnlineCourses.catalog || []).filter(e => !OnlineCourses.isVoiceEntry(e, OnlineCourses.findImported(e.pack_id))).length;
+      const vTotal = (OnlineCourses.catalog || []).filter(e => OnlineCourses.isVoiceEntry(e, OnlineCourses.findImported(e.pack_id))).length;
+      if (ocTotal || vTotal) rightHtml += `<div class="pm-notice hint"><span>点左侧学科加载更多课程（${ocTotal}门）或语音包（${vTotal}个）</span></div>`;
+    }
+    if (voicePacksLoaded.length) {
+      const clipTotal = Object.keys(window.__VOICE_CLIPS__ || {}).length;
+      const names = voicePacksLoaded.map(p => String(p.title || p.pack_id).replace(/^英语语音包\s*[·•\-]\s*/, '')).join('、');
+      rightHtml += `<div class="pack-voice-note">🎙 已加载语音：${esc(names)}（共 ${clipTotal} 条发音，自动生效）</div>`;
+    }
+  } else {
+    const items = buckets[activeCat] || [];
+    const isVoiceCat = activeCat === 'voice';
+    const loadedInCat = items.filter(it => Boolean(it.pack && it.pack.enabled !== false)).length;
+    const headSub = isVoiceCat
+      ? `${items.length}包 · 已载${loadedInCat}`
+      : (items.length ? `${items.length}包 · 已载${loadedInCat}` : (ocStatus === 'loading' ? '读取中…' : '0包'));
+    rightHtml += `<div class="pm-pane-head"><span>${esc(isVoiceCat ? '语音包（大文件）' : PACK_MENU_CAT_LABELS[activeCat])}</span><span class="pm-sub">${esc(headSub)}</span></div>`;
+
+    if (!items.length) {
+      const notice = buildNotice();
+      rightHtml += notice || `<div class="pm-notice hint"><span>暂无${esc(PACK_MENU_CAT_LABELS[activeCat])}题包</span></div>`;
+    } else {
+      items.forEach(it => {
+        const pid = it.pack_id;
+        const entry = it.entry;
+        const pack = it.pack;
+        const isLoading = OnlineCourses.loading.has(pid);
+        const prog = OnlineCourses.progress.get(pid) || null;
+        const err = OnlineCourses.errors.get(pid) || '';
+        const isDoneFlash = Boolean(!isLoading && !err && prog && prog.phase === 'done');
+        const hasQ = Boolean(pack && Array.isArray(pack.questions) && pack.questions.length > 0);
+        const isEnabled = Boolean(pack && pack.enabled !== false);
+        const isCurrent = Boolean(!isVoiceCat && pack && isEnabled && hasQ && App.activePackId === pid);
+        const title = (pack && pack.title) || (entry && entry.title) || pid;
+        const sizeBytes = Number(entry?.size_bytes ?? pack?.size_bytes ?? 0);
+        const clips = countVoiceClips(pack);
+        const qCount = hasQ ? pack.questions.length : (Number(entry?.question_count) || 0);
+
+        let meta = '';
+        if (isVoiceCat) {
+          const sizeStr = sizeBytes > 0 ? fmtBytes(sizeBytes) : '语音资源';
+          meta = (clips > 0 && isEnabled) ? `${clips}条发音 · ${sizeStr}` : `全年级 · ${sizeStr}`;
+        } else {
+          const parts = [pack && pack.builtin ? '内置' : OnlineCourses.gradeLabel(entry?.grade ?? pack?.grade), `${qCount}题`];
+          if (sizeBytes >= 500000) parts.push(fmtBytes(sizeBytes));
+          meta = parts.join(' · ');
+        }
+
+        let statHtml = '<span class="pm-stat tap">点击加载</span>';
+        let itemCls = 'pm-item';
+        if (isLoading) {
+          statHtml = `<span class="pm-stat loading">${esc(formatProgressBadge(prog))}</span>`;
+          itemCls += ' loading';
+        } else if (err) {
+          statHtml = '<span class="pm-stat err">重试</span>';
+          itemCls += ' error';
+        } else if (isDoneFlash) {
+          statHtml = '<span class="pm-stat ok">✓ 完成</span>';
+          itemCls += ' done';
+        } else if (pack && isEnabled) {
+          statHtml = isCurrent ? '<span class="pm-stat ok">✓ 当前</span>' : '<span class="pm-stat ok">✓</span>';
+          if (isCurrent) itemCls += ' sel';
+        } else if (pack) {
+          statHtml = '<span class="pm-stat warn">启用</span>';
+        }
+
+        const progToShow = (isLoading || isDoneFlash || (err && prog)) ? prog : null;
+        const btnAttr = isVoiceCat ? `data-voice-pack="${esc(pid)}"` : (pack && !entry ? `data-pack="${esc(pid)}"` : `data-oc-pack="${esc(pid)}"`);
+        rightHtml += `<div class="pm-row" data-pm-row="${esc(pid)}">` +
+          `<button type="button" class="${itemCls}" ${btnAttr} ${isLoading ? 'disabled' : ''}>` +
+          `<span class="pm-item-top"><span class="pm-main"><span class="pm-title">${esc(title)}</span><span class="pm-meta">${esc(meta)}</span></span>${statHtml}</span>` +
+          `${progToShow ? renderProgressHtml(progToShow) : ''}` +
+          `</button>${err ? `<div class="pm-err">${esc(err)}</div>` : ''}</div>`;
+      });
+      if (ocStatus === 'offline' || ocStatus === 'error' || ocStatus === 'loading') {
+        rightHtml += buildNotice();
+      }
+      if (isVoiceCat && ocStatus === 'ready') {
+        rightHtml += `<div class="pm-notice hint"><span>语音包加载后自动合并发音，不切换当前出题包</span></div>`;
+      }
+    }
+  }
+
+  packMenu.innerHTML = `<div class="pm-split"><div class="pm-cats" role="tablist" aria-label="学科分类">${leftHtml}</div><div class="pm-list" role="tabpanel">${rightHtml}</div></div>`;
+  const newList = packMenu.querySelector('.pm-list');
+  if (newList && prevScroll > 0) newList.scrollTop = prevScroll;
+
+  packMenu.querySelectorAll('button[data-pm-cat]').forEach(b => b.onclick = () => {
+    const nextCat = b.dataset.pmCat;
+    if (nextCat && nextCat !== packMenuState.activeCat) {
+      packMenuState.activeCat = nextCat;
+      renderPackMenu();
+    }
   });
+  packMenu.querySelectorAll('button[data-pack]').forEach(b => b.onclick = () => {
+    const pid = b.dataset.pack;
+    if (pid === 'all') {
+      App.activePackId = 'all';
+      App.saveMeta();
+      packMenu.classList.add('hidden');
+      syncPackUI();
+      if (App.currentView === 'packs') renderPacksView();
+      if (Game.running || QCtrl.current) QCtrl.resetSession();
+      showToast('已切换为全部题包（混合出题）');
+      return;
+    }
+    OnlineCourses.setActivePack(pid, { closeMenu: true });
+  });
+  const retryIdxBtn = packMenu.querySelector('[data-act="pm-retry-index"]');
+  if (retryIdxBtn) retryIdxBtn.onclick = () => OnlineCourses.loadIndex(true);
+  packMenu.querySelectorAll('button[data-oc-pack]').forEach(b => b.onclick = () => {
+    const pid = b.dataset.ocPack;
+    const imp = OnlineCourses.findImported(pid);
+    const hasErr = OnlineCourses.errors.has(pid);
+    if (!imp || hasErr) {
+      OnlineCourses.loadPack(pid, { activateOnSuccess: true });
+    } else {
+      OnlineCourses.setActivePack(pid, { closeMenu: true });
+    }
+  });
+  packMenu.querySelectorAll('button[data-voice-pack]').forEach(b => b.onclick = async () => {
+    const pid = b.dataset.voicePack;
+    const imp = OnlineCourses.findImported(pid);
+    const hasErr = OnlineCourses.errors.has(pid);
+    if (!imp || hasErr) {
+      OnlineCourses.loadPack(pid, { activateOnSuccess: false });
+      return;
+    }
+    if (imp.enabled === false) {
+      imp.enabled = true;
+      await Storage.putPack(imp);
+      rebuildVoiceClips();
+      syncPackUI();
+      renderPacksView();
+      showToast(`已启用语音包：${imp.title}（${countVoiceClips(imp)} 条发音）`);
+      return;
+    }
+    const clips = countVoiceClips(imp);
+    showToast(`语音包已加载：${imp.title}${clips > 0 ? `（${clips} 条发音，自动生效）` : ''}`);
+  });
+  positionPackMenu();
 }
 function syncPackUI() {
   if (App.activePackId && App.activePackId !== 'all') {
@@ -3705,14 +4179,22 @@ const OnlineCourses = {
   catalog: [],
   loading: new Set(),
   errors: new Map(),
+  progress: new Map(),
   fetchedOnce: false,
 
   groupKey(entry) {
     const pid = String(entry?.pack_id || '');
     const subj = String(entry?.subject || '');
     if (subj === 'pinyin' || pid === 'pinyin' || /^pinyin([-_]|$)/i.test(pid)) return 'pinyin';
-    if (subj === 'english' && (Number(entry?.question_count) === 0 || /voice/i.test(pid))) return 'english_voice';
+    if (subj === 'english' && (Number(entry?.question_count ?? (Array.isArray(entry?.questions) ? entry.questions.length : NaN)) === 0 || /voice/i.test(pid))) return 'english_voice';
     if (this.GROUP_LABELS[subj]) return subj;
+    return 'english';
+  },
+  packCatKey(entry, imported) {
+    if (this.isVoiceEntry(entry, imported || entry)) return 'voice';
+    const gk = this.groupKey(entry || imported);
+    if (gk === 'english_voice') return 'voice';
+    if (gk === 'chinese' || gk === 'math' || gk === 'science' || gk === 'pinyin' || gk === 'english') return gk;
     return 'english';
   },
   isSafePackUrl(url) {
@@ -3739,9 +4221,84 @@ const OnlineCourses = {
     return App.importedPacks.find(p => p.pack_id === packId) || null;
   },
   isVoiceEntry(entry, imported) {
-    return Number(entry?.question_count) === 0 && (
-      this.groupKey(entry) === 'english_voice' || countVoiceClips(imported) > 0
+    const qCount = (entry && entry.question_count !== undefined && entry.question_count !== null)
+      ? Number(entry.question_count)
+      : (Array.isArray(imported?.questions) ? imported.questions.length : NaN);
+    return qCount === 0 && (
+      this.groupKey(entry || imported) === 'english_voice' || countVoiceClips(imported) > 0
     );
+  },
+  async readResponseTextWithProgress(resp, onProgress) {
+    const enc = String((resp.headers && resp.headers.get && resp.headers.get('content-encoding')) || '').trim().toLowerCase();
+    const hasEncoding = Boolean(enc && enc !== 'identity');
+    const rawLen = resp.headers && resp.headers.get ? resp.headers.get('content-length') : null;
+    const parsedLen = (rawLen !== null && rawLen !== '') ? Number(rawLen) : NaN;
+    const total = (!hasEncoding && Number.isFinite(parsedLen) && parsedLen > 0) ? parsedLen : 0;
+
+    if (!resp.body || typeof resp.body.getReader !== 'function') {
+      const raw = await resp.text();
+      const bytes = byteLen(raw);
+      if (typeof onProgress === 'function') {
+        onProgress({ loaded: bytes, total: total || bytes, pct: total ? Math.min(100, Math.round((bytes / total) * 100)) : 100, indeterminate: !total });
+      }
+      return { text: raw, bytes };
+    }
+
+    const reader = resp.body.getReader();
+    const decoder = typeof TextDecoder === 'function' ? new TextDecoder('utf-8') : null;
+    const parts = [];
+    let loaded = 0;
+    let lastEmitTs = 0;
+    let lastPct = -2;
+
+    const emit = (force) => {
+      if (typeof onProgress !== 'function') return;
+      const now = Date.now();
+      const over = total > 0 && loaded > total;
+      const indeterminate = !total || over;
+      const pct = indeterminate ? null : Math.min(100, Math.round((loaded / total) * 100));
+      if (!force && pct === lastPct && now - lastEmitTs < 60) return;
+      lastEmitTs = now;
+      lastPct = pct;
+      onProgress({ loaded, total: over ? 0 : total, pct, indeterminate });
+    };
+
+    emit(true);
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (!value) continue;
+        const u8 = value instanceof Uint8Array ? value : new Uint8Array(value);
+        loaded += u8.byteLength || u8.length || 0;
+        if (decoder) parts.push(decoder.decode(u8, { stream: true }));
+        else {
+          let s = '';
+          for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]);
+          parts.push(s);
+        }
+        emit(false);
+      }
+      if (decoder) parts.push(decoder.decode());
+    } catch (err) {
+      try {
+        if (typeof reader.cancel === 'function') {
+          const cp = reader.cancel();
+          if (cp && typeof cp.catch === 'function') cp.catch(() => {});
+        }
+      } catch {}
+      throw err;
+    }
+    if (total > 0 && loaded <= total) {
+      if (lastPct !== 100 && typeof onProgress === 'function') {
+        lastPct = 100;
+        onProgress({ loaded, total, pct: 100, indeterminate: false });
+      }
+    } else {
+      emit(true);
+    }
+    const text = parts.join('');
+    return { text, bytes: loaded || byteLen(text) };
   },
   formatFetchError(err, fallback) {
     const raw = String(err && err.message || '');
@@ -3793,8 +4350,10 @@ const OnlineCourses = {
       return false;
     }
   },
-  async loadPack(packId) {
+  async loadPack(packId, opts = {}) {
     if (!packId || this.loading.has(packId)) return false;
+    const activateOnSuccess = Boolean(opts && opts.activateOnSuccess);
+    const onProgress = (opts && typeof opts.onProgress === 'function') ? opts.onProgress : null;
     const entry = this.catalog.find(p => p.pack_id === packId);
     if (!entry) return false;
     if (!this.isSafePackUrl(entry.file)) {
@@ -3808,14 +4367,58 @@ const OnlineCourses = {
       return false;
     }
     const isReload = Boolean(this.findImported(packId));
+    let lastProg = {
+      pack_id: packId,
+      phase: 'downloading',
+      loaded: 0,
+      total: 0,
+      pct: null,
+      indeterminate: true,
+      text: '下载中…'
+    };
+    const emitProgress = (patch, syncDOM = true) => {
+      const next = Object.assign({ pack_id: packId }, lastProg, patch);
+      lastProg = next;
+      this.progress.set(packId, next);
+      if (syncDOM) updatePackProgressDOM(packId, next);
+      if (onProgress) { try { onProgress(Object.assign({}, next)); } catch {} }
+    };
+
     this.loading.add(packId);
     this.errors.delete(packId);
+    this.progress.set(packId, lastProg);
     this.render();
+    if (onProgress) { try { onProgress(Object.assign({}, lastProg)); } catch {} }
+    let autoCloseMenu = false;
     try {
       const resp = await fetch(entry.file, { cache: 'no-cache' });
       if (!resp || !resp.ok) throw new Error(`下载失败（HTTP ${resp ? resp.status : 0}）`);
-      const raw = await resp.text();
-      const res = validateGardenPack(raw, byteLen(raw));
+      const dl = await this.readResponseTextWithProgress(resp, (p) => {
+        const text = p.indeterminate
+          ? (p.loaded > 0 ? `下载中 ${fmtBytes(p.loaded)}…` : '下载中…')
+          : `下载中 ${p.pct}%`;
+        emitProgress({
+          phase: 'downloading',
+          loaded: p.loaded,
+          total: p.total,
+          pct: p.pct,
+          indeterminate: p.indeterminate,
+          text
+        }, true);
+      });
+
+      emitProgress({
+        phase: 'verifying',
+        loaded: dl.bytes,
+        total: lastProg.total || dl.bytes,
+        pct: 100,
+        indeterminate: false,
+        text: '校验中'
+      }, true);
+      await yieldUI();
+
+      const raw = dl.text;
+      const res = validateGardenPack(raw, dl.bytes);
       if (!res.ok) {
         const fail = (res.checks || []).find(c => !c.ok);
         throw new Error(fail ? `校验未通过：${fail.label}（${fail.detail}）` : '题包校验未通过');
@@ -3823,6 +4426,17 @@ const OnlineCourses = {
       if (res.record.pack_id !== entry.pack_id) {
         throw new Error(`校验未通过：包 ID 不匹配（清单 ${entry.pack_id}，实际 ${res.record.pack_id}）`);
       }
+
+      emitProgress({
+        phase: 'storing',
+        loaded: dl.bytes,
+        total: lastProg.total || dl.bytes,
+        pct: 100,
+        indeterminate: false,
+        text: '入库中'
+      }, true);
+      await yieldUI();
+
       res.record.enabled = true;
       const savedTo = await Storage.putPack(res.record);
       const idx = App.importedPacks.findIndex(x => x.pack_id === res.record.pack_id);
@@ -3830,36 +4444,77 @@ const OnlineCourses = {
       else App.importedPacks.push(res.record);
 
       const clipCount = mergeVoiceClipsFromPack(res.record);
-      if (Game.running) QCtrl.pool = App.activeQuestions();
-      syncPackUI();
-      if (res.record.questions.length === 0 && clipCount > 0) {
-        showToast(`${isReload ? '已更新' : '已加载'}语音包「${res.record.title}」（合并 ${clipCount} 条发音）`, 3000);
+      const isQuestionPack = res.record.questions.length > 0;
+      emitProgress({
+        phase: 'done',
+        loaded: dl.bytes,
+        total: lastProg.total || dl.bytes,
+        pct: 100,
+        indeterminate: false,
+        text: '完成'
+      }, true);
+
+      if (isQuestionPack && activateOnSuccess) {
+        App.activePackId = res.record.pack_id;
+        App.saveMeta();
+        if (Game.running || QCtrl.current) QCtrl.resetSession();
+        showToast(`已加载并切换：「${res.record.title}」（${res.record.approved_count} 题）`, 3000);
+        autoCloseMenu = true;
+        await delayMs(260);
       } else {
-        const dest = savedTo === 'indexeddb' ? '已启用' : `已启用·${savedTo}`;
-        showToast(`${isReload ? '已更新' : '已加载'}「${res.record.title}」（${res.record.approved_count} 题，${dest}）`, 3000);
+        if (Game.running) QCtrl.pool = App.activeQuestions();
+        if (!isQuestionPack && clipCount > 0) {
+          showToast(`${isReload ? '已更新' : '已加载'}语音包「${res.record.title}」（合并 ${clipCount} 条发音）`, 3000);
+        } else {
+          const dest = savedTo === 'indexeddb' ? '已启用' : `已启用·${savedTo}`;
+          showToast(`${isReload ? '已更新' : '已加载'}「${res.record.title}」（${res.record.approved_count} 题，${dest}）`, 3000);
+        }
       }
       return true;
     } catch (e) {
       const msg = this.formatFetchError(e, '网络异常，下载失败，请重试');
       this.errors.set(packId, msg);
+      emitProgress({
+        phase: 'error',
+        indeterminate: false,
+        text: msg,
+        error: msg
+      }, true);
       showToast(`加载失败：${entry.title}（${msg}）`, 3200);
       return false;
     } finally {
       this.loading.delete(packId);
+      if (autoCloseMenu) {
+        this.progress.delete(packId);
+        const pm = $('#pack-menu');
+        if (pm) pm.classList.add('hidden');
+      }
+      syncPackUI();
       renderPacksView();
     }
   },
-  setActivePack(packId) {
-    const target = App.allPacks().find(p => p.pack_id === packId && p.enabled && (p.questions || []).length > 0);
+  async setActivePack(packId, opts = {}) {
+    const target = App.allPacks().find(p => p.pack_id === packId && (p.questions || []).length > 0);
     if (!target) return showToast('请先加载并启用该题包');
+    if (!target.enabled) {
+      if (target.builtin) App.builtinEnabled = true;
+      else { target.enabled = true; await Storage.putPack(target); }
+      rebuildVoiceClips();
+    }
     App.activePackId = target.pack_id;
     App.saveMeta();
+    if (opts && opts.closeMenu) {
+      const pm = $('#pack-menu');
+      if (pm) pm.classList.add('hidden');
+    }
     syncPackUI();
-    if (Game.running) QCtrl.resetSession();
+    if (Game.running || QCtrl.current) QCtrl.resetSession();
     renderPacksView();
     showToast(`已设为当前题包：${target.title}`);
   },
   render() {
+    const pm = $('#pack-menu');
+    if (pm && !pm.classList.contains('hidden')) renderPackMenu();
     const body = $('#online-courses-body');
     const badge = $('#oc-summary-badge');
     if (!body || !badge) return;
@@ -3925,11 +4580,14 @@ const OnlineCourses = {
 
         const card = document.createElement('div');
         card.className = 'oc-card' + (err ? ' error' : (imported ? ' loaded' : ''));
+        card.dataset.ocCard = entry.pack_id;
+        const prog = this.progress.get(entry.pack_id) || null;
+        const showProg = Boolean(isLoading || (prog && (prog.phase === 'done' || prog.phase === 'error')));
 
-        let statusBadge = '<span class="badge b-gray">未导入</span>';
-        if (isLoading) statusBadge = '<span class="badge b-info">加载中…</span>';
-        else if (imported && imported.enabled !== false) statusBadge = '<span class="badge b-ok">已加载</span>';
-        else if (imported) statusBadge = '<span class="badge b-warn">已导入·已停用</span>';
+        let statusBadge = '<span class="pm-stat badge b-gray">未导入</span>';
+        if (isLoading) statusBadge = `<span class="pm-stat badge b-info">${esc(formatProgressBadge(prog))}</span>`;
+        else if (imported && imported.enabled !== false) statusBadge = '<span class="pm-stat badge b-ok">已加载</span>';
+        else if (imported) statusBadge = '<span class="pm-stat badge b-warn">已导入·已停用</span>';
         const curBadge = isCurrent ? '<span class="badge b-info">当前题包</span>' : '';
 
         const countText = isVoice
@@ -3949,6 +4607,7 @@ const OnlineCourses = {
             <span>${esc(countText)}</span>
             <span>${esc(fmtBytes(Number(entry.size_bytes) || 0))}</span>
           </div>
+          ${showProg ? renderProgressHtml(prog) : ''}
           ${err ? `<div class="oc-err">${esc(err)}</div>` : ''}
           <div class="oc-actions">
             <button class="${btnClass}" data-act="oc-load" ${isLoading ? 'disabled' : ''}>${btnLabel}</button>
@@ -4109,11 +4768,28 @@ async function boot() {
   $('#btn-sound').textContent = App.settings.sfx ? '🔊' : '🔇';
 
   const packBtn = $('#hud-pack-name'), packMenu = $('#pack-menu');
-  packBtn.onclick = (e) => { e.stopPropagation(); renderPackMenu(); packMenu.classList.toggle('hidden'); };
-  document.addEventListener('click', (e) => { if (!packMenu.contains(e.target)) packMenu.classList.add('hidden'); });
+  packBtn.onclick = (e) => {
+    e.stopPropagation();
+    const willOpen = packMenu.classList.contains('hidden');
+    if (willOpen) {
+      packMenuState.activeCat = defaultPackMenuCat();
+      OnlineCourses.progress.forEach((p, k) => {
+        if (p && p.phase === 'done' && !OnlineCourses.loading.has(k)) OnlineCourses.progress.delete(k);
+      });
+      packMenu.classList.remove('hidden');
+      renderPackMenu();
+      if (OnlineCourses.status === 'idle' && !OnlineCourses.fetchedOnce) OnlineCourses.loadIndex(false);
+    } else {
+      packMenu.classList.add('hidden');
+    }
+  };
+  packMenu.addEventListener('click', (e) => e.stopPropagation());
+  document.addEventListener('click', (e) => {
+    if (!packMenu.contains(e.target) && !packBtn.contains(e.target)) packMenu.classList.add('hidden');
+  });
   Game.buildSeedBar();
   Game.syncSeedBar();
-  window.addEventListener('resize', () => { Game.fitCanvas(true); Game.draw(); });
+  window.addEventListener('resize', () => { Game.fitCanvas(true); Game.draw(); positionPackMenu(); });
   Game.fitCanvas(true);
   (function idleLoop(){ if (!Game.running) Game.draw(); requestAnimationFrame(idleLoop); })();
 
@@ -4144,7 +4820,10 @@ async function boot() {
       const btn = $(`.q-opt[data-idx="${Number(e.key)-1}"]`);
       if (btn && !btn.disabled) btn.click();
     } else if (e.key === 'p' || e.key === 'P') Game.togglePause();
-    else if (e.key === 'Escape') { Game.selected = null; Game.shovel = false; Game.syncSeedBar(); }
+    else if (e.key === 'Escape') {
+      if (!packMenu.classList.contains('hidden')) { packMenu.classList.add('hidden'); return; }
+      Game.selected = null; Game.shovel = false; Game.syncSeedBar();
+    }
   });
 
   // Settings events
@@ -4221,7 +4900,8 @@ async function boot() {
   globalThis.__GD_CORE__ = {
     sha256Hex, computePackChecksum, validateGardenPack, MistakeEngine,
     BUILTIN_PACK, PLANTS, MONSTERS, Storage, App, VersusNetLogic, MiniMqttClient, VersusNet,
-    OnlineCourses, syncPackUI, renderPackMenu, rebuildVoiceClips
+    OnlineCourses, syncPackUI, renderPackMenu, positionPackMenu, rebuildVoiceClips,
+    packMenuState, PACK_MENU_CATS, updatePackProgressDOM
   };
 }
 
